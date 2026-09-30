@@ -41,6 +41,7 @@ dependencies {
   implementation(platform(libs.compose.bom.alpha))
   implementation(libs.bundles.compose)
   implementation(libs.bundles.nav3)
+  implementation(libs.bundles.adaptive)
 
   debugImplementation(libs.bundles.compose.debug)
 
