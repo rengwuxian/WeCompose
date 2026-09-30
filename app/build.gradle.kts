@@ -10,12 +10,16 @@ kotlin {
 
 android {
   namespace = "com.rengwuxian.wecompose"
-  compileSdk = 36
+  compileSdk {
+    version = release(37) {
+      minorApiLevel = 2
+    }
+  }
 
   defaultConfig {
     applicationId = "com.rengwuxian.wecompose"
     minSdk = 24
-    targetSdk = 36
+    targetSdk = 37
     versionCode = 1
     versionName = "1.0"
 

@@ -11,12 +11,10 @@ import androidx.compose.animation.togetherWith
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
-import androidx.navigation3.runtime.entry
 import androidx.navigation3.runtime.entryProvider
 import androidx.navigation3.runtime.rememberNavBackStack
-import androidx.navigation3.runtime.rememberSavedStateNavEntryDecorator
+import androidx.navigation3.runtime.rememberSaveableStateHolderNavEntryDecorator
 import androidx.navigation3.ui.NavDisplay
-import androidx.navigation3.ui.rememberSceneSetupNavEntryDecorator
 import com.rengwuxian.wecompose.ui.ChatDetails
 import com.rengwuxian.wecompose.ui.ChatDetailsPage
 import com.rengwuxian.wecompose.ui.Home
@@ -44,8 +42,7 @@ class MainActivity : ComponentActivity() {
         NavDisplay(
           backStack,
           entryDecorators = listOf(
-            rememberSceneSetupNavEntryDecorator(),
-            rememberSavedStateNavEntryDecorator(),
+            rememberSaveableStateHolderNavEntryDecorator(),
             rememberViewModelStoreNavEntryDecorator()
           ),
           transitionSpec = {
