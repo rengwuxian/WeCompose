@@ -36,7 +36,6 @@ android {
 
 dependencies {
   implementation(libs.bundles.kotlinx)
-  implementation(libs.bundles.androidx)
 //  implementation(platform(libs.compose.bom))
   implementation(platform(libs.compose.bom.alpha))
   implementation(libs.bundles.compose)
