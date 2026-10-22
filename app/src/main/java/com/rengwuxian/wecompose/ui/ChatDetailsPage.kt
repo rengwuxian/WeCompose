@@ -24,6 +24,8 @@ import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
+import androidx.compose.material3.adaptive.navigation3.LocalListDetailSceneScope
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.getValue
@@ -56,6 +58,7 @@ import kotlinx.serialization.Serializable
 @Serializable
 data class ChatDetails(val userId: String) : NavKey
 
+@OptIn(ExperimentalMaterial3AdaptiveApi::class)
 @Composable
 fun ChatDetailsPage(viewModel: WeViewModel, userId: String) {
   val chat = viewModel.chats.find { it.friend.id == userId }!!
@@ -67,7 +70,8 @@ fun ChatDetailsPage(viewModel: WeViewModel, userId: String) {
       .statusBarsPadding()
   ) {
     val backDispatcher = LocalOnBackPressedDispatcherOwner.current?.onBackPressedDispatcher
-    WeTopBar(chat.friend.name) { backDispatcher?.onBackPressed() }
+    val isTwoPane = LocalListDetailSceneScope.current != null
+    WeTopBar(chat.friend.name, if (isTwoPane) null else ({ backDispatcher?.onBackPressed() }))
     Box(
       Modifier
         .background(WeComposeTheme.colors.chatPage)
@@ -281,5 +285,17 @@ fun ChatBottomBar(onBombClicked: () -> Unit) {
         .size(28.dp),
       tint = WeComposeTheme.colors.icon
     )
+  }
+}
+
+@Composable
+fun ChatDetailsPlaceholder() {
+  Box(
+    Modifier
+      .background(WeComposeTheme.colors.chatPage)
+      .fillMaxSize(),
+    contentAlignment = Alignment.Center
+  ) {
+    Text("未选中聊天", color = WeComposeTheme.colors.textSecondary)
   }
 }

@@ -11,10 +11,16 @@ import androidx.compose.animation.togetherWith
 import androidx.compose.foundation.layout.Row
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.pager.rememberPagerState
+import androidx.compose.material3.adaptive.ExperimentalMaterial3AdaptiveApi
 import androidx.compose.material3.adaptive.currentWindowAdaptiveInfoV2
+import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
+import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
+import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
+import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
 import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.unit.dp
 import androidx.core.view.WindowCompat
 import androidx.lifecycle.lifecycleScope
 import androidx.lifecycle.viewmodel.navigation3.rememberViewModelStoreNavEntryDecorator
@@ -25,6 +31,7 @@ import androidx.navigation3.ui.NavDisplay
 import androidx.window.core.layout.WindowSizeClass.Companion.WIDTH_DP_MEDIUM_LOWER_BOUND
 import com.rengwuxian.wecompose.ui.ChatDetails
 import com.rengwuxian.wecompose.ui.ChatDetailsPage
+import com.rengwuxian.wecompose.ui.ChatDetailsPlaceholder
 import com.rengwuxian.wecompose.ui.Home
 import com.rengwuxian.wecompose.ui.HomePage
 import com.rengwuxian.wecompose.ui.WeNavigationRail
@@ -34,6 +41,7 @@ import kotlinx.coroutines.launch
 class MainActivity : ComponentActivity() {
   val viewModel: WeViewModel by viewModels()
 
+  @OptIn(ExperimentalMaterial3AdaptiveApi::class)
   override fun onCreate(savedInstanceState: Bundle?) {
     super.onCreate(savedInstanceState)
     enableEdgeToEdge()
@@ -65,6 +73,11 @@ class MainActivity : ComponentActivity() {
           NavDisplay(
             backStack,
             Modifier.clipToBounds(),
+            sceneStrategies = listOf(rememberListDetailSceneStrategy(
+              backNavigationBehavior = BackNavigationBehavior.PopUntilContentChange,
+              directive = calculatePaneScaffoldDirective(currentWindowAdaptiveInfoV2())
+                .copy(horizontalPartitionSpacerSize = 0.dp)
+            )),
             entryDecorators = listOf(
               rememberSaveableStateHolderNavEntryDecorator(),
               rememberViewModelStoreNavEntryDecorator()
@@ -82,10 +95,23 @@ class MainActivity : ComponentActivity() {
                   slideOutHorizontally(targetOffsetX = { it })
             },
             entryProvider = entryProvider {
-              entry<Home> { HomePage(viewModel, pagerState, !useRail,
-                { scope.launch { pagerState.animateScrollToPage(it) } }
-                ) { backStack.add(ChatDetails(it.friend.id)) } }
-              entry<ChatDetails> { ChatDetailsPage(viewModel, it.userId) }
+              entry<Home>(
+                metadata = ListDetailSceneStrategy.listPane(
+                  detailPlaceholder = {
+                    ChatDetailsPlaceholder()
+                  }
+                )
+              ) { HomePage(viewModel, pagerState, !useRail,
+                {scope.launch { pagerState.animateScrollToPage(it) } }
+                ) {
+                while (backStack.size > 1) {
+                  backStack.removeLastOrNull()
+                }
+                backStack.add(ChatDetails(it.friend.id)) }
+              }
+              entry<ChatDetails>(
+                metadata = ListDetailSceneStrategy.detailPane()
+              ) { ChatDetailsPage(viewModel, it.userId) }
             })
         }
       }
