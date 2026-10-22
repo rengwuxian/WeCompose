@@ -5,9 +5,17 @@ import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.WindowInsets
+import androidx.compose.foundation.layout.WindowInsetsSides
+import androidx.compose.foundation.layout.fillMaxHeight
+import androidx.compose.foundation.layout.fillMaxWidth
 import androidx.compose.foundation.layout.navigationBarsPadding
+import androidx.compose.foundation.layout.only
 import androidx.compose.foundation.layout.padding
+import androidx.compose.foundation.layout.safeDrawing
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.layout.width
+import androidx.compose.foundation.layout.windowInsetsPadding
 import androidx.compose.material3.Icon
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
@@ -43,6 +51,32 @@ fun WeNavigationBar(selected: Int, onSelected: (Int) -> Unit) {
   }
 }
 
+@Composable
+fun WeNavigationRail(selected: Int, onSelected: (Int) -> Unit) {
+  Column(
+    Modifier
+      .fillMaxHeight()
+      .background(WeComposeTheme.colors.bottomBar)
+      .windowInsetsPadding(WindowInsets.safeDrawing.only(WindowInsetsSides.Vertical + WindowInsetsSides.Start))
+      .width(72.dp)
+      .padding(top = 16.dp),
+    horizontalAlignment = Alignment.CenterHorizontally,
+  ) {
+    TabItem(if (selected == 0) R.drawable.ic_chat_filled else R.drawable.ic_chat_outlined, "聊天",
+      if (selected == 0) WeComposeTheme.colors.iconCurrent else WeComposeTheme.colors.icon,
+      Modifier.fillMaxWidth().clickable { onSelected(0) }.padding(vertical = 8.dp))
+    TabItem(if (selected == 1) R.drawable.ic_contacts_filled else R.drawable.ic_contacts_outlined, "通讯录",
+      if (selected == 1) WeComposeTheme.colors.iconCurrent else WeComposeTheme.colors.icon,
+      Modifier.fillMaxWidth().clickable { onSelected(1) }.padding(vertical = 8.dp))
+    TabItem(if (selected == 2) R.drawable.ic_discovery_filled else R.drawable.ic_discovery_outlined, "发现",
+      if (selected == 2) WeComposeTheme.colors.iconCurrent else WeComposeTheme.colors.icon,
+      Modifier.fillMaxWidth().clickable { onSelected(2) }.padding(vertical = 8.dp))
+    TabItem(if (selected == 3) R.drawable.ic_me_filled else R.drawable.ic_me_outlined, "我",
+      if (selected == 3) WeComposeTheme.colors.iconCurrent else WeComposeTheme.colors.icon,
+      Modifier.fillMaxWidth().clickable { onSelected(3) }.padding(vertical = 8.dp))
+  }
+}
+
 @Preview(showBackground = true)
 @Composable
 private fun WeNavigationBarPreview() {
@@ -69,7 +103,7 @@ private fun WeNavigationBarNewYearPreview() {
 }
 
 @Composable
-private fun TabItem(@DrawableRes iconId: Int, title: String, tint: Color, modifier: Modifier = Modifier) {
+fun TabItem(@DrawableRes iconId: Int, title: String, tint: Color, modifier: Modifier = Modifier) {
   Column(modifier.padding(top = 10.dp, bottom = 6.dp),
     horizontalAlignment = Alignment.CenterHorizontally) {
     Icon(painterResource(iconId), title, Modifier.size(24.dp), tint = tint)
