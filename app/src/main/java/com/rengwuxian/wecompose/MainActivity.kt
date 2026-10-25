@@ -20,7 +20,9 @@ import androidx.compose.material3.adaptive.layout.calculatePaneScaffoldDirective
 import androidx.compose.material3.adaptive.navigation.BackNavigationBehavior
 import androidx.compose.material3.adaptive.navigation3.ListDetailSceneStrategy
 import androidx.compose.material3.adaptive.navigation3.rememberListDetailSceneStrategy
+import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.saveable.rememberSaveable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.draw.clipToBounds
 import androidx.compose.ui.unit.dp
@@ -78,9 +80,6 @@ class MainActivity : ComponentActivity() {
                 scope.launch { pagerState.scrollToPage(it) }
               })
           }
-          // Freeform Window
-          // Caption Bar
-          // Android 15 / API 35
           NavDisplay(
             backStack,
             Modifier.clipToBounds(),

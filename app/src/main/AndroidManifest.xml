@@ -15,6 +15,7 @@
             android:name=".MainActivity"
             android:exported="true"
             android:label="@string/app_name"
+            android:configChanges="screenSize|smallestScreenSize|orientation|screenLayout|density"
             android:theme="@style/Theme.WeCompose">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
