@@ -1,6 +1,9 @@
 package com.rengwuxian.wecompose
 
+import android.os.Build
 import android.os.Bundle
+import android.view.WindowInsetsController.APPEARANCE_LIGHT_CAPTION_BARS
+import android.view.WindowInsetsController.APPEARANCE_TRANSPARENT_CAPTION_BAR_BACKGROUND
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
 import androidx.activity.enableEdgeToEdge
@@ -50,6 +53,11 @@ class MainActivity : ComponentActivity() {
     lifecycleScope.launch {
       viewModel.isLightThemeFlow.collect {
         insetsController.isAppearanceLightStatusBars = it
+        if (Build.VERSION.SDK_INT > 35) {
+          val mask = APPEARANCE_TRANSPARENT_CAPTION_BAR_BACKGROUND or APPEARANCE_LIGHT_CAPTION_BARS
+          val value = APPEARANCE_TRANSPARENT_CAPTION_BAR_BACKGROUND or if (it) APPEARANCE_LIGHT_CAPTION_BARS else 0
+          window.insetsController?.setSystemBarsAppearance(value, mask)
+        }
       }
     }
 
@@ -70,6 +78,9 @@ class MainActivity : ComponentActivity() {
                 scope.launch { pagerState.scrollToPage(it) }
               })
           }
+          // Freeform Window
+          // Caption Bar
+          // Android 15 / API 35
           NavDisplay(
             backStack,
             Modifier.clipToBounds(),
