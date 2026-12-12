@@ -26,9 +26,15 @@
 Google 官方的 adaptive skill 已经装在仓库里，不用另外装：
 
 - `.claude/skills/adaptive/`：给 Claude Code
-- `.agents/skills/adaptive/`：给 Codex 等认这个目录的工具
+- `.agents/skills/adaptive/`：给 agy（Antigravity CLI）等认这个目录的工具
 
 两份内容一样，都是 `android/skills` 仓库 2026-12-08 的版本。
+
+⚠️ 如果你以前用 `android skills add adaptive` 在电脑上全局装过这个 skill，AI 工具可能会优先用全局那份（可能是旧版）。会前先更新一下：
+
+```bash
+android skills update adaptive
+```
 
 如果你的 AI 工具看不到这个 skill，就在第一句话里直接告诉它去读：
 
