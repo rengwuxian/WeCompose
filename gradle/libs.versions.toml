@@ -32,6 +32,7 @@ nav3-ui = { group = "androidx.navigation3", name = "navigation3-ui", version.ref
 viewmodel-nav3 = { group = "androidx.lifecycle", name = "lifecycle-viewmodel-navigation3", version.ref = "lifecycle" }
 # Adaptive
 adaptive-nav3 = { group = "androidx.compose.material3.adaptive", name = "adaptive-navigation3" }
+adaptive-navigation-suite = { group = "androidx.compose.material3", name = "material3-adaptive-navigation-suite" }
 
 # Test
 test-junit = { group = "junit", name = "junit", version.ref = "junit" }
@@ -44,7 +45,7 @@ kotlinx = ["kotlinx-coroutines", "kotlinx-serialization"]
 compose = ["compose-material3", "compose-ui-tooling-preview", "activity-compose", "viewmodel-compose"]
 compose-debug = ["compose-ui-tooling", "test-compose-ui-test-manifest"]
 nav3 = ["nav3-ui", "viewmodel-nav3"]
-adaptive = ["adaptive-nav3"]
+adaptive = ["adaptive-nav3", "adaptive-navigation-suite"]
 test = ["test-junit"]
 test-android = ["test-ext", "test-espresso"]
 
