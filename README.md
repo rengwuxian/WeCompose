@@ -17,6 +17,8 @@
    git clone -b workshop https://github.com/rengwuxian/WeCompose.git
    ```
 
+   GitHub 连不上、或者没装 git 的话，下载压缩包也行：<https://rengwuxian.com/devfest26>，解压后用 Android Studio 打开。
+
 3. 用 Android Studio 打开，**完整编译、运行一次**。第一次会下载不少依赖，要等一会儿。
 4. 建一个折叠屏模拟器（比如 Pixel 9 Pro Fold）。电脑内存只有 8G 的话可以不建，到时候用 Compose 预览看不同尺寸。
 5. 确认你平时用的 AI 工具在这台电脑上能正常用。
